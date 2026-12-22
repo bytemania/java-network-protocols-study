@@ -2,7 +2,34 @@
 
 Code repo for the book *Java Network Protocols* (LaTeX notes in `../tex/java_network_protocols`). Same technology and layout as `../security` (volume 1).
 
-- One Gradle module per chapter: `chapterNN-<topic>`, package `com.net.ch<N>`, one class per listing, copied from the book's listings (the book is the source of truth; keep them identical).
-- Convention plugin `study.java-conventions` in `build-logic/` (Java 25, Bouncy Castle bundle, JUnit 5, `-Xlint:all`). Versions only in `gradle/libs.versions.toml`.
-- Add a chapter: create the module, `include(...)` it in `settings.gradle.kts`, add tests.
-- `./gradlew build` must pass without warnings. Chapters use loopback only.
+## Commands
+
+```bash
+./gradlew build                          # compile and test all modules
+./gradlew :chapter01-network:run         # run a chapter's default main class
+./gradlew :chapter01-network:test        # test one chapter
+```
+
+There is no separate lint task; `javac` runs with `-Xlint:all`.
+
+## Architecture & Conventions
+
+- **Root project**: parent only (no source, no plugins).
+- **Convention plugin**: `build-logic/` provides `study.java-conventions` (`java` + `application`, Java 25 toolchain, Bouncy Castle 1.87 bundle including `bcjmail` for Jakarta Mail, JUnit 5, `-Xlint:all`). Declare all versions in `gradle/libs.versions.toml` only.
+- **One module per chapter**: `chapterNN-<topic>`, package `com.net.ch<N>`, one class per listing from the book.
+- **Java 25 style**: adapt listings to Java 25 idioms (`IO.println`, `static void main()` / `static void main(String[] args)`, `List.of`, `.formatted`) while preserving the book's structure and behaviour.
+- **Zero-arg defaults**: every runnable class must have sensible defaults (loopback `127.0.0.1`, port `7070`, sample lines) so it runs directly from IntelliJ IDEA or the terminal with no arguments, while still accepting CLI arguments.
+- **Shell scripts**: implement each chapter's command-line/tool demos (`nc`, `lsof`, `netstat`/`ss`, etc.) as executable scripts under `chapterNN-<topic>/scripts/` (`#!/usr/bin/env bash`, `set -euo pipefail`, `trap` cleanup, non-conflicting default ports, compiling via `./gradlew :chapterNN-<topic>:classes -q`).
+- **Tests**: add JUnit 5 tests under `src/test/java` covering core functionality and limits. `./gradlew build` must pass without warnings.
+- **Network rule**: Part I chapters use the loopback interface (`127.0.0.1`) only.
+
+## Adding a chapter
+
+1. Create `chapterNN-<topic>/build.gradle.kts` applying `id("study.java-conventions")` and setting `application.mainClass`.
+2. Add `include("chapterNN-<topic>")` to `settings.gradle.kts`.
+3. Add Java 25 sources under `src/main/java/com/net/ch<N>`, JUnit 5 tests under `src/test/java/com/net/ch<N>`, and CLI demo scripts under `scripts/`.
+4. Update `README.md` and verify with `./gradlew build` and running the scripts.
+
+## Implemented chapters
+
+- `chapter01-network`: Chapter 1 — Getting Started with Network Programming (`com.net.ch1`, 7 classes, 4 demo scripts, JUnit 5 tests).

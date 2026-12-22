@@ -15,3 +15,4 @@ rootProject.name = "java-network-protocols-study"
 
 // One module per book chapter.
 include("chapter01-network")
+include("chapter02-addressing")

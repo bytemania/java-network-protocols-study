@@ -1,8 +1,8 @@
 # Java Network Protocols study
 
-Code for the book *Java Network Protocols* (volume 2; volume 1 is [java-security-study](https://github.com/bytemania/java-security-study)). Java 25, Gradle 9 (Kotlin DSL), Bouncy Castle 1.87 (`bcprov`, `bcpkix`, `bcutil`, `bctls`, `bcpg`, `bcjmail`), JUnit 5.
+Code for the book *Java Network Protocols* (volume 2; volume 1 is [java-security-study](https://github.com/bytemania/java-security-study)). Java 25, Gradle 9 (Kotlin DSL), Bouncy Castle 1.87 (`bcprov`, `bcpkix`, `bcutil`, `bctls`, `bcpg`, `bcjmail`), JUnit 5, AssertJ.
 
-Notes (LaTeX): [java-network-protocols-notes](https://github.com/bytemania/java-network-protocols-notes). The book is a draft: only chapter 1 is written, and one module is added per chapter as it is finished.
+Notes (LaTeX): [java-network-protocols-notes](https://github.com/bytemania/java-network-protocols-notes). One module is added per chapter as it is finished.
 
 ## Layout
 
@@ -11,6 +11,8 @@ Notes (LaTeX): [java-network-protocols-notes](https://github.com/bytemania/java-
     build-logic/                 convention plugin `study.java-conventions`
     chapter01-network/           Chapter 1: Getting Started (package com.net.ch1)
       scripts/                   shell demos for netcat, lsof/netstat, concurrency, and limits
+    chapter02-addressing/        Chapter 2: Network Addressing (package com.net.ch2)
+      scripts/                   shell demos for dual-stack bind, resolver cache TTL, and ephemeral ports
 
 ## Commands
 
@@ -22,12 +24,15 @@ All Chapter 1 programs have sensible defaults (loopback `127.0.0.1`, port `7070`
     java chapter01-network/src/main/java/com/net/ch1/EchoServer.java
     java chapter01-network/src/main/java/com/net/ch1/EchoClient.java
 
-Shell demos for the Chapter 1 command-line listings:
+Shell demos:
 
     ./chapter01-network/scripts/demo-echo-and-netcat.sh
     ./chapter01-network/scripts/demo-watch-sockets.sh
     ./chapter01-network/scripts/demo-two-clients.sh
     ./chapter01-network/scripts/demo-hardened.sh
+    ./chapter02-addressing/scripts/demo-bind-families.sh
+    ./chapter02-addressing/scripts/demo-resolver-cache.sh
+    ./chapter02-addressing/scripts/demo-ephemeral-ports.sh
 
 Chapter 1 programs use the loopback address only.
 

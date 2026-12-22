@@ -22,6 +22,7 @@ dependencies {
     // The BOM supplies the versions of the two JUnit artifacts below it.
     testImplementation(platform(lib("junit-bom")))
     testImplementation(lib("junit-jupiter"))
+    testImplementation(lib("assertj-core"))
     testRuntimeOnly(lib("junit-platform-launcher"))
 }
 
@@ -34,5 +35,13 @@ tasks.withType<Test>().configureEach {
     useJUnitPlatform()
     testLogging {
         events("passed", "skipped", "failed")
+        showStandardStreams = true
+    }
+}
+
+tasks.named<JavaExec>("run").configure {
+    val overrideMain = providers.gradleProperty("mainClass")
+    if (overrideMain.isPresent) {
+        mainClass.set(overrideMain)
     }
 }

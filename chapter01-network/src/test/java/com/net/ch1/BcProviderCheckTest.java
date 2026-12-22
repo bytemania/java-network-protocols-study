@@ -1,6 +1,6 @@
 package com.net.ch1;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.security.Security;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
@@ -13,7 +13,7 @@ class BcProviderCheckTest {
     void providersRegister() {
         Security.addProvider(new BouncyCastleProvider());
         Security.addProvider(new BouncyCastleJsseProvider());
-        assertNotNull(Security.getProvider("BC"));
-        assertNotNull(Security.getProvider("BCJSSE"));
+        assertThat(Security.getProvider("BC")).isNotNull();
+        assertThat(Security.getProvider("BCJSSE")).isNotNull();
     }
 }

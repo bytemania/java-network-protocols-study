@@ -1,8 +1,7 @@
 package com.net.ch1;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
@@ -36,9 +35,9 @@ class EchoServersTest {
                 BufferedReader in = new BufferedReader(new InputStreamReader(
                         s.getInputStream(), StandardCharsets.UTF_8));
                 out.println("hello");
-                assertEquals("echo: hello", in.readLine());
+                assertThat(in.readLine()).isEqualTo("echo: hello");
                 out.println("world");
-                assertEquals("echo: world", in.readLine());
+                assertThat(in.readLine()).isEqualTo("echo: world");
             }
             worker.join(2_000);
         }
@@ -47,14 +46,17 @@ class EchoServersTest {
     @Test
     void hardenedReadLineEnforcesLimit() throws Exception {
         byte[] normal = "short line\r\n".getBytes(StandardCharsets.UTF_8);
-        assertEquals("short line",
-                HardenedEchoServer.readLine(new ByteArrayInputStream(normal)));
+        assertThat(HardenedEchoServer.readLine(new ByteArrayInputStream(normal)))
+                .isEqualTo("short line");
 
-        assertNull(HardenedEchoServer.readLine(new ByteArrayInputStream(new byte[0])));
+        assertThat(HardenedEchoServer.readLine(new ByteArrayInputStream(new byte[0])))
+                .isNull();
 
         byte[] tooLong = ("a".repeat(HardenedEchoServer.MAX_LINE + 1) + "\n")
                 .getBytes(StandardCharsets.UTF_8);
-        assertThrows(IOException.class, () ->
-                HardenedEchoServer.readLine(new ByteArrayInputStream(tooLong)));
+        assertThatThrownBy(() ->
+                HardenedEchoServer.readLine(new ByteArrayInputStream(tooLong)))
+                .isInstanceOf(IOException.class)
+                .hasMessageContaining("longer than " + HardenedEchoServer.MAX_LINE);
     }
 }

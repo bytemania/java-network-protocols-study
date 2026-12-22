@@ -11,8 +11,8 @@ import java.nio.charset.StandardCharsets;
 /** Client A stays connected and idle; client B measures how long it waits. */
 public class TwoClients {
 
-    public static void main(String[] args) throws Exception {
-        int port = Integer.parseInt(args[0]);
+    static void main(String[] args) throws Exception {
+        int port = args.length > 0 ? Integer.parseInt(args[0]) : 7070;
         InetSocketAddress server = new InetSocketAddress("127.0.0.1", port);
         Thread idle = Thread.ofVirtual().start(() -> stayIdle(server, 2_000));
         Thread.sleep(200);                     // let A connect first
@@ -28,7 +28,7 @@ public class TwoClients {
             out.println("from B");
             String reply = in.readLine();
             long ms = (System.nanoTime() - start) / 1_000_000;
-            System.out.println("B got '" + reply + "' after about "
+            IO.println("B got '" + reply + "' after about "
                     + (ms / 100 * 100) + " ms");
         }
         idle.join();
@@ -37,10 +37,10 @@ public class TwoClients {
     private static void stayIdle(InetSocketAddress server, long millis) {
         try (Socket a = new Socket()) {
             a.connect(server, 2_000);
-            System.out.println("A connected and stays idle for " + millis + " ms");
+            IO.println("A connected and stays idle for " + millis + " ms");
             Thread.sleep(millis);
         } catch (IOException | InterruptedException e) {
-            System.out.println("A failed: " + e);
+            IO.println("A failed: " + e);
         }
     }
 }

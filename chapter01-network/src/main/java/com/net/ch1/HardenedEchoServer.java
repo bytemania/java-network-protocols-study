@@ -16,11 +16,12 @@ public class HardenedEchoServer {
     static final int MAX_LINE = 1024;        // bytes, without the line feed
     static final int IDLE_MILLIS = 10_000;   // longest wait for the next byte
 
-    public static void main(String[] args) throws IOException {
+    static void main(String[] args) throws IOException {
         int port = args.length > 0 ? Integer.parseInt(args[0]) : 7070;
         // Reachable only from this machine until the channel is protected
         InetAddress loopback = InetAddress.getLoopbackAddress();
         try (ServerSocket server = new ServerSocket(port, 50, loopback)) {
+            IO.println("Listening on " + server.getLocalSocketAddress());
             while (true) {
                 Socket client = server.accept();
                 Thread.ofVirtual().start(() -> handle(client));
@@ -38,9 +39,9 @@ public class HardenedEchoServer {
                 out.write(("echo: " + line + "\n").getBytes(StandardCharsets.UTF_8));
             }
         } catch (SocketTimeoutException e) {
-            System.out.println("Dropped idle " + client.getRemoteSocketAddress());
+            IO.println("Dropped idle " + client.getRemoteSocketAddress());
         } catch (IOException e) {
-            System.out.println("Dropped " + client.getRemoteSocketAddress()
+            IO.println("Dropped " + client.getRemoteSocketAddress()
                     + ": " + e.getMessage());
         }
     }

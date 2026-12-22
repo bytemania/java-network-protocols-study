@@ -9,7 +9,7 @@ import java.net.Socket;
 /** Reproduces three ways in which a first connection can fail. */
 public class FailureDemo {
 
-    public static void main(String[] args) throws Exception {
+    static void main() throws Exception {
         InetAddress loopback = InetAddress.getLoopbackAddress();
 
         // 1. Nobody listens: find a free port, release it, then connect to it
@@ -50,12 +50,12 @@ public class FailureDemo {
         long start = System.nanoTime();
         try {
             call.run();
-            System.out.println(label + ": no exception");
+            IO.println(label + ": no exception");
         } catch (IOException e) {
             long ms = (System.nanoTime() - start) / 1_000_000;
-            System.out.printf("%-16s %s: %s (%s ms)%n", label + ":",
+            IO.println("%-16s %s: %s (%s ms)".formatted(label + ":",
                     e.getClass().getSimpleName(), e.getMessage(),
-                    ms < 100 ? "<100" : String.valueOf(ms / 100 * 100));
+                    ms < 100 ? "<100" : String.valueOf(ms / 100 * 100)));
         }
     }
 }

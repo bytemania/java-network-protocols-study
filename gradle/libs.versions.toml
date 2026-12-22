@@ -10,10 +10,10 @@ bcpkix = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bouncycast
 bcutil = { module = "org.bouncycastle:bcutil-jdk18on", version.ref = "bouncycastle" }
 bctls = { module = "org.bouncycastle:bctls-jdk18on", version.ref = "bouncycastle" }
 bcpg = { module = "org.bouncycastle:bcpg-jdk18on", version.ref = "bouncycastle" }
-bcmail = { module = "org.bouncycastle:bcmail-jdk18on", version.ref = "bouncycastle" }
+bcjmail = { module = "org.bouncycastle:bcjmail-jdk18on", version.ref = "bouncycastle" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 
 [bundles]
-bouncycastle = ["bcprov", "bcpkix", "bcutil", "bctls", "bcpg", "bcmail"]
+bouncycastle = ["bcprov", "bcpkix", "bcutil", "bctls", "bcpg", "bcjmail"]
